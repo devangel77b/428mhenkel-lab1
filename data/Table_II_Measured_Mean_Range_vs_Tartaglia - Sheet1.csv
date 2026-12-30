@@ -1,0 +1,12 @@
+launch_angle_deg,measured_scaled,tartaglia_scaled,error_table_minus_measured,tartaglia_interpolated
+0,3.53,1,-2.53,no
+10,5.38,3.4,-1.98,yes
+20,7.4,5.8,-1.6,yes
+30,8.93,8.2,-0.73,no
+40,9.94,9.67,-0.28,yes
+45,10,10,0,no
+50,9.91,9.67,-0.24,yes
+60,9.06,8.2,-0.86,no
+70,6.65,5.8,-0.85,yes
+80,3.45,3.4,-0.05,yes
+90,0,0,0,no
