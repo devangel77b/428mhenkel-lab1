@@ -1,4 +1,5 @@
-\documentclass[amsmath,amssymb,aps,linenumbers]{revtex4-2}
+%\documentclass[amsmath,amssymb,aps,linenumbers]{revtex4-2}
+\documentclass[reprint,amsmath,amssymb,aps,twoside]{revtex4-2} % for editor use only
 
 % Packages
 \usepackage{graphicx}
@@ -15,105 +16,158 @@
 \crefname{equation}{}{}
 \crefname{figure}{Fig.}{Figs.}
 \crefname{table}{Table}{Tables}
-
+%\usepackage{svg}
+%\svgpath{{./figures}}
 \makeatletter
 \def\blfootnote{\xdef\@thefnmark{}\@footnotetext}
 \makeatother
 
 % PDF metadata
 \hypersetup{
-    pdftitle={Verifying Tartaglia’s Principle: Optimal Launch Angle for Maximum Firing Range},
+    pdftitle={Verifying Tartaglia's principle: optimal launch angle for maximum firing range},
     pdfauthor={Matthew Henkel, Aarjith Kotilingala, Konstantin Kuletski, Rayan Pradhan}
 }
 
-\pagestyle{plain}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[RE,RO]{J S\&E \textbf{3}, 9--14 (2027)} % FOR EDITOR ONLY
+\fancyhead[LO]{Henkel \emph{et al}} % if many authors
+%\fancyhead[LO]{John and Dee} % if short enough to list all authors
+\fancyhead[LE]{Verifying Tartaglia's principle} % full or short title depending on what fits
+%\fancyhead[LE}{Several species of small furry animals gathered together in a cave and grooving with a pict} % might be too long
+%\fancyhead[LE]{Several species grooving} % might be a short version of the title that fits
+\fancyfoot[C]{\thepage}
+\fancypagestyle{mytitlepage}{
+\fancyhf{}
+\fancyhead[C]{Journal of Science \& Engineering \textbf{3}, 9--14 (2027)} % FOR EDITOR ONLY
+\fancyfoot[C]{\thepage}
+\fancyfoot[L]{\scriptsize\copyright\ 2027 J S\&E \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC-BY-NC 4.0}}
+}
+
 
 \begin{document}
+\setcounter{page}{9} % FOR EDITOR USE ONLY
+%\linenumbers % FOR EDITOR USE ONLY
 
 \title{Verifying Tartaglia's principle: optimal launch angle for maximum firing range}
-
 \author{Matthew Henkel}
 \author{Aarjith Kotilingala}
 \author{Konstantin Kuletski}
 \author{Rayan Pradhan}
+\email[Contact author: ]{428mhenkel@frhsd.com} % use FRHSD address
+\affiliation{Science \& Engineering Magnet Program, \href{https://manalapan.frhsd.com/}{Manalapan High School}, Englishtown, NJ 07726 USA}
+\received{10 October 2026} % FOR EDITOR USE ONLY
+%\revised[revised~]{13 May 2026} % FOR EDITOR USE ONLY
+\accepted[accepted~]{30 December 2026} % FOR EDITOR USE ONLY
+\published[published~]{xx January 2027} % FOR EDITOR USE ONLY
 
 \begin{abstract}
 Niccolo Tartaglia, a famous Italian mathematician and engineer during the Italian Renaissance, proposed that a projectile fired at \SI{45}{\degree} achieves its maximum horizontal range when the launch and landing heights are equal. He also published a table of ranges for other launch angles. In this lab, we tested both the \SI{45}{\degree} claim and Tartaglia's table of ranges using a spring-powered miniature cannon to launch a metal ball at angles ranging from \SI{0}{\degree} to \SI{90}{\degree}. Although modern kinematics predicts that the optimal angle may deviate from \SI{45}{\degree} when the projectile is launched from a higher position, our experimental results showed a maximum horizontal range of \SI{104.4}{\centi\meter} at \SI{45}{\degree}. These results are consistent with Tartaglia's prediction under our experimental conditions, although the effects of changing launch height and measurement uncertainty must also be considered. However, Tartaglia's table underpredicted our measured ranges at most angles from \SI{0}{\degree} to \SI{70}{\degree}, so we reached a split conclusion: our data support the \SI{45}{\degree} claim but not the table.
-\end{abstract}
 
-\maketitle
+%\vspace{1em} % Add space before DOI
+%\noindent DOI: \href{https://doi.org/10.64804/xxxxxx}{10.64808/xxxxxx}
+\end{abstract}
+\keywords{kinematics, pop, time series}
+
+\maketitle\thispagestyle{mytitlepage}
+\blfootnote{\\\emph{Published by the Journal of Science \& Engineering under the terms of the \href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons Attribution-NonCommercial 4.0 International} license. Further distribution of this work must maintain attribution to the author(s) and the published article's title, journal citation, and DOI.}}
 
 \section{Introduction}
 
-Projectile motion is an application of two-dimensional kinematics that approximates the parabolic trajectory of an object influenced by gravity, represented by the symbol g. The study of projectile trajectories predates Newtonian mechanics. In 1537, Niccolo Tartaglia was one of the first to mathematically approximate artillery range, hypothesizing that a projectile achieves its maximum distance when fired at exactly \SI{45}{\degree}~\cite{tartaglia}. Testing a claim like this with modern equipment shows how well early ballistic theory held up against measurement.
+Projectile motion is an application of two-dimensional kinematics that approximates the parabolic trajectory of an object influenced by gravity, represented by the symbol $g$. The study of projectile trajectories predates Newtonian mechanics. In 1537, Niccolo Tartaglia was one of the first to mathematically approximate artillery range, hypothesizing that a projectile achieves its maximum distance when fired at exactly \SI{45}{\degree}~\cite{tartaglia}. Testing a claim like this with modern equipment shows how well early ballistic theory held up against measurement.
 
-Tartaglia also published a table of ranges for other launch angles. It gives range relative to the \SI{45}{\degree} range, $R_0$, scaled so that the \SI{45}{\degree} range is 10, for angles in ``points'' of \SI{7.5}{\degree}, where 12 points $= \SI{90}{\degree}$. It peaks at 6 points (\SI{45}{\degree}) and is nearly symmetric about \SI{45}{\degree}, giving 8.2 at both 4 points (\SI{30}{\degree}) and 8 points (\SI{60}{\degree}).
+Tartaglia also published a table of ranges for other launch angles. It gives range relative to the \SI{45}{\degree} range, $R_0$, scaled so that the \SI{45}{\degree} range is 10, for angles in ``points'' of \SI{7.5}{\degree}, where 12 points $= \SI{90}{\degree}$. It peaks at 6 points (\SI{45}{\degree}) and is nearly symmetric about \SI{45}{\degree}, giving 8.2 at both 4 points (\SI{30}{\degree}) and 8 points (\SI{60}{\degree}). \textbf{no it is referenced to point blank}
 
-The modern equations of motion describing the vertical and horizontal components of the ball's position are given by~\cite{tipler,openstax}
-
+The modern equations of motion describing the vertical and horizontal components of the ball's position are given by~\cite{tipler,openstax}:
 \begin{equation}
-    y(t) = h + v_0 \sin\theta \, t - \frac{1}{2}gt^2,
-    \label{eq:yt}
+y(t) = h + v_0 \sin\theta \, t - \frac{1}{2}gt^2,
+\label{eq:yt}
+\end{equation}
+\begin{equation}
+x(t) = v_0 \cos\theta \, t,
+\label{eq:xt}
+\end{equation}
+where $h$ is the initial launch height relative to the landing surface and $v_0$ is the initial velocity. Setting the vertical position equal to zero at landing and solving \cref{eq:yt} for the time of flight allows us to substitute that time into \cref{eq:xt}, yielding the total horizontal range:
+\begin{equation}
+\Delta x =
+\frac{v_0 \cos\theta}{g}
+\left(
+v_0 \sin\theta +
+\sqrt{v_0^2 \sin^2\theta + 2gh}
+\right).
+\label{eq:range}
 \end{equation}
 
-\begin{equation}
-    x(t) = v_0 \cos\theta \, t,
-    \label{eq:xt}
-\end{equation}
+When $h=0$, the maximum range occurs at $\theta = \SI{45}{\degree}$, consistent with Tartaglia's prediction. However, when a projectile is launched from a height greater than its landing surface $h>0$, the theoretical optimal angle for a fixed launch speed is generally less than \SI{45}{\degree}.
 
-where h is the initial launch height relative to the landing surface and v0 is the initial velocity. Setting the vertical position equal to zero at landing and solving Eq.~\ref{eq:yt} for the time of flight allows us to substitute that time into Eq.~\ref{eq:xt}, yielding the total horizontal range:
+In this experiment, we set out to investigate whether Tartaglia's \SI{45}{\degree} principle holds under our experimental conditions, and whether his table of ranges agrees with our measured ranges. Our null hypothesis ($H_0$) states that the maximum horizontal range will occur at exactly $\theta = \SI{45}{\degree}$. The alternative hypothesis ($H_A$) states that the maximum range will occur at an angle $\theta < \SI{45}{\degree}$, as predicted by the kinematic model for a nonzero launch height. For the table, we predicted that it would agree with our measured ranges within experimental uncertainty.
 
-\begin{equation}
-    \Delta x =
-    \frac{v_0 \cos\theta}{g}
-    \left(
-    v_0 \sin\theta +
-    \sqrt{v_0^2 \sin^2\theta + 2gh}
-    \right).
-    \label{eq:range}
-\end{equation}
 
-When h=0, the maximum range occurs at $\theta = \SI{45}{\degree}$, consistent with Tartaglia's prediction. However, when a projectile is launched from a height greater than its landing surface $h>0$, the theoretical optimal angle for a fixed launch speed is generally less than \SI{45}{\degree}.
 
-In this experiment, we set out to investigate whether Tartaglia's \SI{45}{\degree} principle holds under our experimental conditions, and whether his table of ranges agrees with our measured ranges. Our null hypothesis (H0) states that the maximum horizontal range will occur at exactly $\theta = \SI{45}{\degree}$. The alternative hypothesis (HA) states that the maximum range will occur at an angle $\theta < \SI{45}{\degree}$, as predicted by the kinematic model for a nonzero launch height. For the table, we predicted that it would agree with our measured ranges within experimental uncertainty.
+
+
+
+
+
+
+
 
 \section{Methods and materials}
 
 \subsection{Setup and configuration}
 
-The experimental setup consisted of a PASCO ME-6825 Mini Launcher, a spring-loaded miniature cannon capable of changing its launch angle by rotating around its center (Fig.~\ref{fig:setup}). The launcher was clamped to the edge of the table. The projectile was a smooth metal ball. To record the landing positions, sheets of binder paper were taped to the table, with meter sticks placed alongside them. All measurements were referenced to a point directly beneath the launcher's pivot point, which stayed fixed for every angle, so the ruler's zero position did not change between angles. When the ball struck the paper, it left an imprint that could be used to measure its landing position. The launch angle was determined using a hanging washer and string, aligned with the angle markings on the cannon.
+The experimental setup consisted of a PASCO ME-6825 Mini Launcher, a spring-loaded miniature cannon capable of changing its launch angle by rotating around its center (\cref{fig:setup}). The launcher was clamped to the edge of the table. The projectile was a smooth metal ball. To record the landing positions, sheets of binder paper were taped to the table, with meter sticks placed alongside them. All measurements were referenced to a point directly beneath the launcher's pivot point, which stayed fixed for every angle, so the ruler's zero position did not change between angles. When the ball struck the paper, it left an imprint that could be used to measure its landing position. The launch angle was determined using a hanging washer and string, aligned with the angle markings on the cannon.
 
-Because the launcher rotates about its center, tilting it to a steeper angle raises the muzzle, and the launch height therefore increases with angle (Table~\ref{tab:results}).
-
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=\columnwidth]{figures/LAB 1 Setup.png}
-    \caption{Experimental setup: a PASCO Mini Launcher clamped to the edge of the table, with paper taped down and a measuring stick along the landing area to record landing positions.}
-    \label{fig:setup}
+Because the launcher rotates about its center, tilting it to a steeper angle raises the muzzle, and the launch height therefore increases with angle (\cref{tab:results}).
+\begin{figure}
+\begin{center}
+\includegraphics[width=\columnwidth]{figures/LAB 1 Setup.png}
+\end{center}
+\caption{Experimental setup: a PASCO Mini Launcher clamped to the edge of the table, with paper taped down and a measuring stick along the landing area to record landing positions.}
+\label{fig:setup}
 \end{figure}
 
 \subsection{Testing procedures}
+A \qty{16}{\milli\meter} stainless steel ball was loaded into the launcher until the cannon clicked once, ensuring that the spring was set to the same position for each trial and helping maintain a consistent initial launch velocity $v_0$. Before each launch, the distance $h$ from the table to the center of the ball was measured to record the launch height.
 
-A metal ball was loaded into the launcher until the cannon clicked once, ensuring that the spring was set to the same position for each trial and helping maintain a consistent initial launch velocity v0. Before each launch, the distance h from the table to the center of the ball was measured to record the launch height.
-
-Launch angles were tested systematically at \SI{0}{\degree}, \SI{10}{\degree}, \SI{20}{\degree}, \SI{30}{\degree}, \SI{40}{\degree}, \SI{45}{\degree}, \SI{50}{\degree}, \SI{60}{\degree}, \SI{70}{\degree}, \SI{80}{\degree}, and \SI{90}{\degree}. At each angle, three separate launch trials were conducted. The landing position was recorded for each trial, and the three distances were averaged to reduce random measurement error. We report the sample standard deviation of the three trials at each angle as a measure of the trial-to-trial spread.
+Launch angles were tested systematically at \qtylist{0;10;20;30;40;45;50;60;70;80;90}{\degree}. At each angle, three separate launch trials were conducted. The landing position was recorded for each trial, and the three distances were averaged to reduce random measurement error. We report the sample standard deviation of the three trials at each angle as a measure of the trial-to-trial spread.
 
 \subsection{Measurement uncertainty}
-
-Landing positions were read from the meter stick to a resolution of 1 mm, and judging the center of each imprint adds additional reading error. The launch angle read from the washer and string is uncertain by about 2 degrees. The launch height was measured to a 1 mm resolution. The trial-to-trial spread in Table~\ref{tab:results} combines these random errors with small shot-to-shot variation in the launcher.
+Landing positions were read from the meter stick to a resolution of \qty{1}{\milli\meter}, and judging the center of each imprint adds additional reading error. The launch angle read from the washer and string is uncertain by about \ang{2}. The launch height was measured to a \qty{1}{\milli\meter} resolution. The trial-to-trial spread in \cref{tab:results} combines these random errors with small shot-to-shot variation in the launcher.
 
 \subsection{Comparison with Tartaglia's table}
+To compare with Tartaglia's table, each average was divided by the \ang{45} average ($R_0 = \qty{104.4}{\centi\meter}$) and multiplied by 10, so a value of 10 equals the \ang{45} range. Our angles were in \ang{10} steps, while the table uses \ang{7.5} steps, so for angles missing from the table, values were estimated by straight-line interpolation between neighboring table entries. This assumes the table varies linearly between its entries, which is a limitation we return to in the Discussion.
 
-To compare with Tartaglia's table, each average was divided by the \SI{45}{\degree} average ($R_0 = \SI{104.4}{\centi\meter}$) and multiplied by 10, so a value of 10 equals the \SI{45}{\degree} range. Our angles were in \SI{10}{\degree} steps, while the table uses \SI{7.5}{\degree} steps, so for angles missing from the table, values were estimated by straight-line interpolation between neighboring table entries. This assumes the table varies linearly between its entries, which is a limitation we return to in the Discussion.
+\subsection{Data availability} % Move this to methods
+
+All raw data supporting this study are included in the submission. The individual trial ranges, means, standard deviations, and launch heights are in \cref{tab:results}, and the comparison with Tartaglia's table is in \cref{tab:tartaglia}. Data and analyses are also available at \url{https://github.com:devangel77b/428mhenkel-lab1}. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \section{Results}
 
-The data obtained from the launch trials are presented in Table~\ref{tab:results}. The table shows the horizontal distance traveled by the ball in each trial, the mean, the standard deviation of the three trials, and the recorded launch height at each angle.
-
-\begin{table*}[b]
-    \centering
-    \begin{ruledtabular}
-        \begin{tabular}{S[table-format=2.0] S[table-format=3.1] S[table-format=3.1] S[table-format=3.1] S[table-format=3.1] S[table-format=1.2] S[table-format=2.1]}
+The data obtained from the launch trials are presented in \cref{tab:results}. The table shows the horizontal distance traveled by the ball in each trial, the mean, the standard deviation of the three trials, and the recorded launch height at each angle.
+\begin{table*}
+\caption{Measured horizontal range for each trial, mean horizontal range, sample standard deviation of the three trials, and corresponding launch height across the tested launch angles.}
+\label{tab:results}
+\begin{center}
+\begin{ruledtabular}
+\begin{tabular}{S[table-format=2.0] S[table-format=3.1] S[table-format=3.1] S[table-format=3.1] S[table-format=3.1] S[table-format=1.2] S[table-format=2.1]}
             {Launch Angle (\unit{\degree})} &
             {Trial 1 (\unit{\centi\meter})} &
             {Trial 2 (\unit{\centi\meter})} &
@@ -133,16 +187,17 @@ The data obtained from the launch trials are presented in Table~\ref{tab:results
             70 & 69.6  & 69.4  & 69.1  & 69.4  & 0.25 & 17.6 \\
             80 & 35.6  & 36.2  & 36.1  & 36.0  & 0.32 & 18.0 \\
             90 & 0.0   & 0.0   & 0.0   & 0.0   & 0.00 & 18.1 \\
-        \end{tabular}
-    \end{ruledtabular}
-    \caption{Measured horizontal range for each trial, mean horizontal range, sample standard deviation of the three trials, and corresponding launch height across the tested launch angles.}
-    \label{tab:results}
+\end{tabular}
+\end{ruledtabular}
+\end{center}
 \end{table*}
 
-As the angle increased from \SI{0}{\degree}, the range increased nonlinearly until reaching a peak, after which it declined to zero at \SI{90}{\degree}. Figure~\ref{fig:range_plot} illustrates the relationship between launch angle and horizontal range, with error bars showing one standard deviation of the three trials, and Table~\ref{tab:tartaglia} compares the means with Tartaglia's table.
+As the angle increased from \ang{0}, the range increased nonlinearly until reaching a peak, after which it declined to zero at \ang{90}. \Cref{fig:range_plot} illustrates the relationship between launch angle and horizontal range, with error bars showing one standard deviation of the three trials, and \cref{tab:tartaglia} compares the means with Tartaglia's table.
 
-\begin{table}[h]
-    \centering
+\begin{table}
+\caption{Measured mean range compared with Tartaglia's table, scaled so that the \ang{45} range is 10. Error is the table value minus the measured value. Table values at \qtylist{10;20;30;40;50;70;80}{\degree} are interpolated.}
+\label{tab:tartaglia}
+\begin{center}
     \begin{ruledtabular}
         \begin{tabular}{S[table-format=2.0] S[table-format=2.2] S[table-format=2.2] S[table-format=-1.2]}
             {Launch Angle (\unit{\degree})} &
@@ -163,12 +218,11 @@ As the angle increased from \SI{0}{\degree}, the range increased nonlinearly unt
             90 & 0.00  & 0.00  & 0.00 \\
         \end{tabular}
     \end{ruledtabular}
-    \caption{Measured mean range compared with Tartaglia's table, scaled so that the \SI{45}{\degree} range is 10. Error is the table value minus the measured value. Table values at \SI{10}{\degree}, \SI{20}{\degree}, \SI{40}{\degree}, \SI{50}{\degree}, \SI{70}{\degree}, and \SI{80}{\degree} are interpolated.}
-    \label{tab:tartaglia}
+\end{center}
 \end{table}
 
-\begin{figure}[h]
-    \centering
+\begin{figure}
+\begin{center}
     \begin{tikzpicture}
         \begin{axis}[
             width=\columnwidth,
@@ -226,55 +280,75 @@ As the angle increased from \SI{0}{\degree}, the range increased nonlinearly unt
             \addlegendentry{Tartaglia's table}
         \end{axis}
     \end{tikzpicture}
-    \caption{Measured horizontal range as a function of launch angle. Black points are the means with error bars of one standard deviation of the three trials; individual trials are listed in Table~\ref{tab:results}. Tartaglia's table is converted to centimeters using $R_0 = \SI{104.4}{\centi\meter}$. The maximum mean range occurs at \SI{45}{\degree}, but the means at \SI{40}{\degree}, \SI{45}{\degree}, and \SI{50}{\degree} differ by about \SI{1}{\centi\meter} or less.}
-    \label{fig:range_plot}
+    \end{center}
+\caption{Measured horizontal range as a function of launch angle. Black points are the means with error bars of one standard deviation of the three trials; individual trials are listed in \cref{tab:results}. Tartaglia's table is converted to centimeters using $R_0 = \qty{104.4}{\centi\meter}$. The maximum mean range occurs at \ang{45}, but the means at \qtylist{40;45;50}{\degree} differ by about \qty{1}{\centi\meter} or less.}
+\label{fig:range_plot}
 \end{figure}
 
-Tartaglia's table was below our data at every angle from \SI{0}{\degree} to \SI{70}{\degree}, except at \SI{45}{\degree}, by about 0.2 to 0.3 near the peak, about 0.85 at \SI{60}{\degree} and \SI{70}{\degree}, and 1.6 to 2.5 from \SI{0}{\degree} to \SI{20}{\degree}. At \SI{80}{\degree} it matched (3.40 vs.\ 3.45). Trials at each angle agreed within about 1.6~\unit{\centi\meter} of their mean (0.15 in these units), so most of these gaps are larger than the trial-to-trial spread.
+Tartaglia's table was below our data at every angle from \ang{0} to \ang{70}, except at \ang{45}, by about 0.2 to 0.3 near the peak, about 0.85 at \ang{60} and \ang{70}, and 1.6 to 2.5 from \ang{0} to \ang{20}. At \ang{80} it matched (3.40 vs.\ 3.45). Trials at each angle agreed within about \qty{1.6}{\centi\meter} of their mean (0.15 in these units), so most of these gaps are larger than the trial-to-trial spread.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 \section{Discussion}
+%\section{Conclusion} % Move this up front
 
-Our experimental data provided an opportunity to investigate Tartaglia's historical principle of projectile motion and examine how horizontal range varies with launch angle.
+Our experimental data provided an opportunity to investigate Tartaglia's historical principle of projectile motion and examine how horizontal range varies with launch angle. Our conclusions are split. The \SI{45}{\degree} claim is supported within our resolution (we fail to reject H0) as the longest average range occurred at \SI{45}{\degree}, although the true maximum may be slightly lower because the cannon was above the landing surface. We can conclude that Tartaglia's table is not supported as it underpredicts the measured range at most angles, especially at low angles.
 
-We begin by asking whether Tartaglia's principle is supported by our data. The maximum recorded range was \SI{104.4}{\centi\meter}, achieved at \SI{45}{\degree}. As shown in Table~\ref{tab:results} and Fig.~\ref{fig:range_plot}, this was the largest measured range among the tested angles. However, the ranges measured at \SI{40}{\degree} and \SI{50}{\degree} were also close to the maximum. The means at \SI{40}{\degree}, \SI{45}{\degree}, and \SI{50}{\degree} differ by about \SI{1}{\centi\meter} or less, which is comparable to the trial-to-trial spread (up to \SI{1.3}{\centi\meter} at \SI{50}{\degree}), so we cannot tell them apart. Because our angle steps were too coarse to separate \SI{45}{\degree} from nearby angles, we cannot reject H0, but we also cannot rule out HA.
+% Max range at 45?
+
+We begin by asking whether Tartaglia's principle is supported by our data. The maximum recorded range was \qty{104.4}{\centi\meter}, achieved at \ang{45}. As shown in \cref{tab:results} and \cref{fig:range_plot}, this was the largest measured range among the tested angles. However, the ranges measured at \ang{40} and \ang{50} were also close to the maximum. The means at \ang{40}, \ang{45}, and \ang{50} differ by about \qty{1}{\centi\meter} or less, which is comparable to the trial-to-trial spread (up to \qty{1.3}{\centi\meter} at \ang{50}), so we cannot tell them apart. Because our angle steps were too coarse to separate \ang{45} from nearby angles, we cannot reject $H_0$, but we also cannot rule out $H_A$.
 
 The data can also be considered in the context of the historical development of projectile-motion theory. Early models of projectile motion differed from the modern Newtonian description. In modern classical mechanics, the ideal projectile follows a parabolic trajectory because gravity produces constant downward acceleration while horizontal velocity remains constant, assuming air resistance is negligible.
 
-The measured ranges are also not perfectly symmetric about \SI{45}{\degree}. For example, launching at \SI{40}{\degree} produced a range of \SI{103.8}{\centi\meter}, while launching at \SI{50}{\degree} produced a slightly lower range of \SI{103.4}{\centi\meter}, a difference smaller than the \SI{1.32}{\centi\meter} spread at \SI{50}{\degree}. A nonzero launch height can shift the theoretical optimal angle toward values below \SI{45}{\degree}. In this experiment, the launch height also rose from \SI{8.0}{\centi\meter} at \SI{0}{\degree} to \SI{18.1}{\centi\meter} at \SI{90}{\degree}, which complicates a direct comparison with the standard equal-height model. A larger launch height adds flight time and range, and since our height was larger at steeper angles, this extra range was greater at steeper angles. This can partly offset the shift of the optimal angle below \SI{45}{\degree}, which is one reason our measured peak stayed near \SI{45}{\degree}.
+% Symmetric?
+
+The measured ranges are also not perfectly symmetric about \ang{45}. For example, launching at \ang{40} produced a range of \qty{103.8}{\centi\meter}, while launching at \ang{50} produced a slightly lower range of \qty{103.4}{\centi\meter}, a difference smaller than the \qty{1.32}{\centi\meter} spread at \ang{50}. A nonzero launch height can shift the theoretical optimal angle toward values below \ang{45}. In this experiment, the launch height also rose from \qty{8.0}{\centi\meter} at \ang{0} to \qty{18.1}{\centi\meter} at \ang{90}, which complicates a direct comparison with the standard equal-height model. A larger launch height adds flight time and range, and since our height was larger at steeper angles, this extra range was greater at steeper angles. This can partly offset the shift of the optimal angle below \ang{45}, which is one reason our measured peak stayed near \ang{45}.
 
 For a projectile launched and landing at the same height, the range equation simplifies to
-
 \begin{equation}
-    R = \frac{v_0^2 \sin(2\theta)}{g}.
-    \label{eq:equal_height_range}
+R = \frac{v_0^2 \sin(2\theta)}{g}.
+\label{eq:equal_height_range}
 \end{equation}
+Since $\sin(2\theta)$ reaches its maximum value of 1 when $2\theta = \SI{90}{\degree}$, the range is maximized at $\theta = \SI{45}{\degree}$. The general range equation in \cref{eq:range}, however, accounts for a nonzero launch height and does not necessarily predict the same optimal angle.
 
-Since $\sin(2\theta)$ reaches its maximum value of 1 when $2\theta = \SI{90}{\degree}$, the range is maximized at $\theta = \SI{45}{\degree}$. The general range equation in Eq.~\ref{eq:range}, however, accounts for a nonzero launch height and does not necessarily predict the same optimal angle.
+% Tartaglia's table??
 
-We also compared our results with Tartaglia's table of ranges. The table has a similar overall shape to our data and was closest near \SI{45}{\degree} and at \SI{80}{\degree} and \SI{90}{\degree}, but it predicted much shorter ranges at low angles and at \SI{60}{\degree} and \SI{70}{\degree}. Averaged over all 11 angles, our measurements differed from the table by 0.83 in the scaled units, about 8\% of $R_0$. Because this is larger than our trial-to-trial spread at most angles, our data do not support the accuracy of the table.
+We also compared our results with Tartaglia's table of ranges. The table has a similar overall shape to our data and was closest near \ang{45} and at \ang{80} and \ang{90}, but it predicted much shorter ranges at low angles and at \ang{60} and \ang{70}. Averaged over all 11 angles, our measurements differed from the table by 0.83 in the scaled units, about 8\% of $R_0$. Because this is larger than our trial-to-trial spread at most angles, our data do not support the accuracy of the table.
 
-This comparison has two limitations. First, we tested in \SI{10}{\degree} steps while the table uses \SI{7.5}{\degree} steps, so six of our eleven table values come from linear interpolation. The table may not be linear between entries, so these interpolated values could differ from what Tartaglia's method would give. Testing at the table's own \SI{7.5}{\degree} angles would remove this step. Second, we took only three trials per angle, so the standard deviations are themselves uncertain. More trials, especially near \SI{45}{\degree}, would give a better estimate of the spread.
+This comparison has two limitations. First, we tested in \ang{10} steps while the table uses \ang{7.5} steps, so six of our eleven table values come from linear interpolation. The table may not be linear between entries, so these interpolated values could differ from what Tartaglia's method would give. Testing at the table's own \ang{7.5} angles would remove this step. Second, we took only three trials per angle, so the standard deviations are themselves uncertain. More trials, especially near \ang{45}, would give a better estimate of the spread.
 
-Beyond the lab, these principles of projectile motion have applications in understanding historical siege warfare. As demonstrated by our data, firing at steep angles substantially reduced horizontal range; at \SI{80}{\degree}, the measured range was only \SI{36.0}{\centi\meter}. High-angle firing can nevertheless be useful when a projectile must travel over an obstacle, depending on the target's position and the desired trajectory. However, Tartaglia's table underpredicted our measured ranges at \SI{60}{\degree} and \SI{70}{\degree} by about 0.85, so it should not be relied on to aim high-angle shots. In practice, each cannon would need to be tested and calibrated.
+% Historical context very nice
 
-\section{Conclusion}
+Beyond the lab, these principles of projectile motion have applications in understanding historical siege warfare. As demonstrated by our data, firing at steep angles substantially reduced horizontal range; at \ang{80}, the measured range was only \qty{36.0}{\centi\meter}. High-angle firing can nevertheless be useful when a projectile must travel over an obstacle, depending on the target's position and the desired trajectory, i.e. indirect fire. However, Tartaglia's table underpredicted our measured ranges at \ang{60} and \ang{70} by about 0.85, so it should not be relied on to aim high-angle shots. In practice, each cannon would need to be tested and calibrated. % Check but records show cannon usage at the time was direct fire to defeat walls, owing to the lack of precise surveying and fire control techniques. Tartaglia also advocated for these...
 
-Our conclusion is split. The \SI{45}{\degree} claim is supported within our resolution (we fail to reject H0) as the longest average range occurred at \SI{45}{\degree}, although the true maximum may be slightly lower because the cannon was above the landing surface. We can conclude that Tartaglia's table is not supported as it underpredicts the measured range at most angles, especially at low angles.
 
-\section{Data availability}
 
-All raw data supporting this study are included in the submission. The individual trial ranges, means, standard deviations, and launch heights are in Table I, and the comparison with Tartaglia's table is in Table II.
+
+
+
+
 
 \section{Acknowledgements}
 
-We acknowledge Dr. Evangelista and the Manalapan High School Science \& Engineering Magnet Program for providing the laboratory equipment and space used during this investigation.
+%We acknowledge Dr. Evangelista and the Manalapan High School Science \& Engineering Magnet Program for providing the laboratory equipment and space used during this investigation.
+We acknowledge several anonymous peer reviewers and the Manalapan High School Science \& Engineering program.  Experimental setup and execution was done by MH, KK, and RP. Write up was completed by MH, AK, KK, and RP. Final submission was by MH.
 
-Lab setup and execution was done by Matthew Henkel, Konstantin Kuletski, and Rayan Pradhan in Aarjith Kotilingala's absence.
 
-Lab write up was completed by Matthew Henkel, Aarjith Kotilingala, Konstantin Kuletski, and Rayan Pradhan
 
-Lab was submitted by Matthew Henkel.
 
+%\bibliography{henkel.bib}
+% Move these over to bib file
 \begin{thebibliography}{9}
 \section{References}
 \bibitem{tartaglia} N.~Tartaglia, \textit{Nova Scientia} (Venice, 1537).
