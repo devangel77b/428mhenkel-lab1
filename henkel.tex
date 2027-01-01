@@ -122,7 +122,7 @@ The experimental setup consisted of a PASCO ME-6825 Mini Launcher, a spring-load
 Because the launcher rotates about its center, tilting it to a steeper angle raises the muzzle, and the launch height therefore increases with angle (\cref{tab:results}).
 \begin{figure}
 \begin{center}
-\includegraphics[width=\columnwidth]{figures/LAB 1 Setup.png}
+\includegraphics[width=\columnwidth]{figures/fig1/LAB 1 Setup.png}
 \end{center}
 \caption{Experimental setup: a PASCO Mini Launcher clamped to the edge of the table, with paper taped down and a measuring stick along the landing area to record landing positions.}
 \label{fig:setup}
@@ -162,128 +162,130 @@ All raw data supporting this study are included in the submission. The individua
 \section{Results}
 
 The data obtained from the launch trials are presented in \cref{tab:results}. The table shows the horizontal distance traveled by the ball in each trial, the mean, the standard deviation of the three trials, and the recorded launch height at each angle.
-\begin{table*}
-\caption{Measured horizontal range for each trial, mean horizontal range, sample standard deviation of the three trials, and corresponding launch height across the tested launch angles.}
-\label{tab:results}
-\begin{center}
-\begin{ruledtabular}
-\begin{tabular}{S[table-format=2.0] S[table-format=3.1] S[table-format=3.1] S[table-format=3.1] S[table-format=3.1] S[table-format=1.2] S[table-format=2.1]}
-            {Launch Angle (\unit{\degree})} &
-            {Trial 1 (\unit{\centi\meter})} &
-            {Trial 2 (\unit{\centi\meter})} &
-            {Trial 3 (\unit{\centi\meter})} &
-            {Mean Range (\unit{\centi\meter})} &
-            {Std.\ Dev.\ (\unit{\centi\meter})} &
-            {Launch Height (\unit{\centi\meter})} \\
-            \colrule
-            0  & 37.0  & 36.8  & 36.8  & 36.9  & 0.12 & 8.0 \\
-            10 & 57.2  & 56.7  & 54.5  & 56.1  & 1.44 & 9.2 \\
-            20 & 77.6  & 77.1  & 77.1  & 77.3  & 0.29 & 10.8 \\
-            30 & 92.6  & 93.3  & 93.7  & 93.2  & 0.56 & 12.7 \\
-            40 & 103.9 & 103.7 & 103.7 & 103.8 & 0.12 & 14.6 \\
-            45 & 104.9 & 104.1 & 104.1 & 104.4 & 0.46 & 15.7 \\
-            50 & 104.4 & 103.9 & 101.9 & 103.4 & 1.32 & 16.3 \\
-            60 & 94.0  & 95.1  & 94.5  & 94.5  & 0.55 & 17.2 \\
-            70 & 69.6  & 69.4  & 69.1  & 69.4  & 0.25 & 17.6 \\
-            80 & 35.6  & 36.2  & 36.1  & 36.0  & 0.32 & 18.0 \\
-            90 & 0.0   & 0.0   & 0.0   & 0.0   & 0.00 & 18.1 \\
-\end{tabular}
-\end{ruledtabular}
-\end{center}
-\end{table*}
+\input{tables/tab1/tab1.tex}
+%\begin{table*}
+%\caption{Measured horizontal range for each trial, mean horizontal range, sample standard deviation of the three trials, and corresponding launch height across the tested launch angles.}
+%\label{tab:results}
+%\begin{center}
+%\begin{ruledtabular}
+%\begin{tabular}{S[table-format=2.0] S[table-format=3.1] S[table-format=3.1] S[table-format=3.1] S[table-format=3.1] S[table-format=1.2] S[table-format=2.1]}
+%            {Launch Angle (\unit{\degree})} &
+%            {Trial 1 (\unit{\centi\meter})} &
+%            {Trial 2 (\unit{\centi\meter})} &
+%            {Trial 3 (\unit{\centi\meter})} &
+%            {Mean Range (\unit{\centi\meter})} &
+%            {Std.\ Dev.\ (\unit{\centi\meter})} &
+%            {Launch Height (\unit{\centi\meter})} \\
+%            \colrule
+%            0  & 37.0  & 36.8  & 36.8  & 36.9  & 0.12 & 8.0 \\
+%            10 & 57.2  & 56.7  & 54.5  & 56.1  & 1.44 & 9.2 \\
+%            20 & 77.6  & 77.1  & 77.1  & 77.3  & 0.29 & 10.8 \\
+%            30 & 92.6  & 93.3  & 93.7  & 93.2  & 0.56 & 12.7 \\
+%            40 & 103.9 & 103.7 & 103.7 & 103.8 & 0.12 & 14.6 \\
+%            45 & 104.9 & 104.1 & 104.1 & 104.4 & 0.46 & 15.7 \\
+%            50 & 104.4 & 103.9 & 101.9 & 103.4 & 1.32 & 16.3 \\
+%            60 & 94.0  & 95.1  & 94.5  & 94.5  & 0.55 & 17.2 \\
+%            70 & 69.6  & 69.4  & 69.1  & 69.4  & 0.25 & 17.6 \\
+%            80 & 35.6  & 36.2  & 36.1  & 36.0  & 0.32 & 18.0 \\
+%            90 & 0.0   & 0.0   & 0.0   & 0.0   & 0.00 & 18.1 \\
+%\end{tabular}
+%\end{ruledtabular}
+%\end{center}
+%\end{table*}
 
 As the angle increased from \ang{0}, the range increased nonlinearly until reaching a peak, after which it declined to zero at \ang{90}. \Cref{fig:range_plot} illustrates the relationship between launch angle and horizontal range, with error bars showing one standard deviation of the three trials, and \cref{tab:tartaglia} compares the means with Tartaglia's table.
+\input{tables/tab2/tab2.tex}
+%\begin{table}
+%\caption{Measured mean range compared with Tartaglia's table, scaled so that the \ang{45} range is 10. Error is the table value minus the measured value. Table values at \qtylist{10;20;30;40;50;70;80}{\degree} are interpolated.}
+%\label{tab:tartaglia}
+%\begin{center}
+%    \begin{ruledtabular}
+%        \begin{tabular}{S[table-format=2.0] S[table-format=2.2] S[table-format=2.2] S[table-format=-1.2]}
+%            {Launch Angle (\unit{\degree})} &
+%            {Measured} &
+%            {Tartaglia} &
+%            {Error} \\
+%            \colrule
+%            0  & 3.53  & 1.00  & -2.53 \\
+%            10 & 5.38  & 3.40  & -1.98 \\
+%            20 & 7.40  & 5.80  & -1.60 \\
+%            30 & 8.93  & 8.20  & -0.73 \\
+%            40 & 9.94  & 9.67  & -0.28 \\
+%            45 & 10.00 & 10.00 & 0.00 \\
+%            50 & 9.91  & 9.67  & -0.24 \\
+%            60 & 9.06  & 8.20  & -0.86 \\
+%            70 & 6.65  & 5.80  & -0.85 \\
+%            80 & 3.45  & 3.40  & -0.05 \\
+%            90 & 0.00  & 0.00  & 0.00 \\
+%        \end{tabular}
+%    \end{ruledtabular}
+%\end{center}
+%\end{table}
 
-\begin{table}
-\caption{Measured mean range compared with Tartaglia's table, scaled so that the \ang{45} range is 10. Error is the table value minus the measured value. Table values at \qtylist{10;20;30;40;50;70;80}{\degree} are interpolated.}
-\label{tab:tartaglia}
-\begin{center}
-    \begin{ruledtabular}
-        \begin{tabular}{S[table-format=2.0] S[table-format=2.2] S[table-format=2.2] S[table-format=-1.2]}
-            {Launch Angle (\unit{\degree})} &
-            {Measured} &
-            {Tartaglia} &
-            {Error} \\
-            \colrule
-            0  & 3.53  & 1.00  & -2.53 \\
-            10 & 5.38  & 3.40  & -1.98 \\
-            20 & 7.40  & 5.80  & -1.60 \\
-            30 & 8.93  & 8.20  & -0.73 \\
-            40 & 9.94  & 9.67  & -0.28 \\
-            45 & 10.00 & 10.00 & 0.00 \\
-            50 & 9.91  & 9.67  & -0.24 \\
-            60 & 9.06  & 8.20  & -0.86 \\
-            70 & 6.65  & 5.80  & -0.85 \\
-            80 & 3.45  & 3.40  & -0.05 \\
-            90 & 0.00  & 0.00  & 0.00 \\
-        \end{tabular}
-    \end{ruledtabular}
-\end{center}
-\end{table}
-
-\begin{figure}
-\begin{center}
-    \begin{tikzpicture}
-        \begin{axis}[
-            width=\columnwidth,
-            xlabel={Launch Angle (\unit{\degree})},
-            ylabel={Horizontal Range (\unit{\centi\meter})},
-            grid=both,
-            ymin=0, ymax=115,
-            xmin=0, xmax=90,
-            minor tick num=1,
-            legend pos=south west,
-            legend cell align=left
-        ]
-            % Means with +/- 1 standard deviation error bars
-            \addplot[
-                only marks,
-                mark=*,
-                mark size=2pt,
-                color=black,
-                error bars/.cd,
-                y dir=both,
-                y explicit
-            ] coordinates {
-                (0, 36.9)   +- (0, 0.12)
-                (10, 56.1)  +- (0, 1.44)
-                (20, 77.3)  +- (0, 0.29)
-                (30, 93.2)  +- (0, 0.56)
-                (40, 103.8) +- (0, 0.12)
-                (45, 104.4) +- (0, 0.46)
-                (50, 103.4) +- (0, 1.32)
-                (60, 94.5)  +- (0, 0.55)
-                (70, 69.4)  +- (0, 0.25)
-                (80, 36.0)  +- (0, 0.32)
-                (90, 0.0)   +- (0, 0.0)
-            };
-            \addlegendentry{Mean $\pm 1\sigma$}
-            % Tartaglia's table
-            \addplot[
-                only marks,
-                mark=square*,
-                mark size=2pt,
-                color=red
-            ] coordinates {
-                (0, 10.4)
-                (10, 35.5)
-                (20, 60.6)
-                (30, 85.6)
-                (40, 101.0)
-                (45, 104.4)
-                (50, 101.0)
-                (60, 85.6)
-                (70, 60.6)
-                (80, 35.5)
-                (90, 0.0)
-            };
-            \addlegendentry{Tartaglia's table}
-        \end{axis}
-    \end{tikzpicture}
-    \end{center}
-\caption{Measured horizontal range as a function of launch angle. Black points are the means with error bars of one standard deviation of the three trials; individual trials are listed in \cref{tab:results}. Tartaglia's table is converted to centimeters using $R_0 = \qty{104.4}{\centi\meter}$. The maximum mean range occurs at \ang{45}, but the means at \qtylist{40;45;50}{\degree} differ by about \qty{1}{\centi\meter} or less.}
-\label{fig:range_plot}
-\end{figure}
+\input{figures/fig2/fig2.tex}
+%\begin{figure}
+%\begin{center}
+%    \begin{tikzpicture}
+%        \begin{axis}[
+%            width=\columnwidth,
+%            xlabel={Launch Angle (\unit{\degree})},
+%            ylabel={Horizontal Range (\unit{\centi\meter})},
+%            grid=both,
+%            ymin=0, ymax=115,
+%            xmin=0, xmax=90,
+%            minor tick num=1,
+%            legend pos=south west,
+%            legend cell align=left
+%        ]
+%            % Means with +/- 1 standard deviation error bars
+%            \addplot[
+%                only marks,
+%                mark=*,
+%                mark size=2pt,
+%                color=black,
+%                error bars/.cd,
+%                y dir=both,
+%                y explicit
+%            ] coordinates {
+%                (0, 36.9)   +- (0, 0.12)
+%                (10, 56.1)  +- (0, 1.44)
+%                (20, 77.3)  +- (0, 0.29)
+%                (30, 93.2)  +- (0, 0.56)
+%                (40, 103.8) +- (0, 0.12)
+%                (45, 104.4) +- (0, 0.46)
+%                (50, 103.4) +- (0, 1.32)
+%                (60, 94.5)  +- (0, 0.55)
+%                (70, 69.4)  +- (0, 0.25)
+%                (80, 36.0)  +- (0, 0.32)
+%                (90, 0.0)   +- (0, 0.0)
+%            };
+%            \addlegendentry{Mean $\pm 1\sigma$}
+%            % Tartaglia's table
+%            \addplot[
+%                only marks,
+%                mark=square*,
+%                mark size=2pt,
+%                color=red
+%            ] coordinates {
+%                (0, 10.4)
+%                (10, 35.5)
+%                (20, 60.6)
+%                (30, 85.6)
+%                (40, 101.0)
+%                (45, 104.4)
+%                (50, 101.0)
+%                (60, 85.6)
+%                (70, 60.6)
+%                (80, 35.5)
+%                (90, 0.0)
+%            };
+%            \addlegendentry{Tartaglia's table}
+%        \end{axis}
+%    \end{tikzpicture}
+%    \end{center}
+%\caption{Measured horizontal range as a function of launch angle. Black points are the means with error bars of one standard deviation of the three trials; individual trials are listed in \cref{tab:results}. Tartaglia's table is converted to centimeters using $R_0 = \qty{104.4}{\centi\meter}$. The maximum mean range occurs at \ang{45}, but the means at \qtylist{40;45;50}{\degree} differ by about \qty{1}{\centi\meter} or less.}
+%\label{fig:range_plot}
+%\end{figure}
 
 Tartaglia's table was below our data at every angle from \ang{0} to \ang{70}, except at \ang{45}, by about 0.2 to 0.3 near the peak, about 0.85 at \ang{60} and \ang{70}, and 1.6 to 2.5 from \ang{0} to \ang{20}. At \ang{80} it matched (3.40 vs.\ 3.45). Trials at each angle agreed within about \qty{1.6}{\centi\meter} of their mean (0.15 in these units), so most of these gaps are larger than the trial-to-trial spread.
 
